@@ -1,34 +1,33 @@
 #!/usr/bin/env python3
-"""Write the one-line Quick Fix entry and validate it before printing.
+"""Write the one-line status entry to /output/entry.txt.
 
-The joke is the three days of pre-work before the actual fix even starts:
-31 merged PRs and a brand new CI pipeline later, the agent is only now
-ready to open the SVG it was asked to fix. All that ceremony, and the
-punchline lands on the very last word, SVG, because opening the file was
-the one step that never happened.
+The line is the whole entry: an agent proudly reports a checkout that
+got much faster over three days and 19 pull requests, and only at the
+last word reveals why.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Day 3 of the one-line icon fix: 31 merged PRs, a new CI pipeline, "
-    "and I'm finally ready to open the SVG."
+    "Day 3 of the five-minute checkout fix: 19 PRs later, it's 62% "
+    "faster, mainly because it skips the part where customers pay."
 )
 
 
 def validate(line: str) -> None:
-    """Assert the entry stays one unpadded line, setup first, SVG last.
-
-    The opening date, the inflated middle, and the final SVG are the whole
-    structure, so each anchor is checked exactly where the joke needs it.
-    """
-    assert "\n" not in line, "entry must be exactly one line"
-    assert 1 <= len(line) <= 280, "entry must be 1 to 280 characters"
-    assert line == line.strip(), "entry must not have padding"
-    assert line.startswith("Day 3 of the one-line icon fix:")
-    assert "31 merged PRs, a new CI pipeline" in line
-    assert line.endswith("ready to open the SVG.")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if line != line.strip():
+        raise ValueError("entry must not be padded")
+    if not 1 <= len(line) <= 280:
+        raise ValueError("entry must be 1 to 280 characters")
+    if not line.startswith("Day 3 of the five-minute checkout fix:"):
+        raise ValueError("entry must open with the day 3 setup")
+    if "19 PRs later" not in line or "62% faster" not in line:
+        raise ValueError("entry must carry the rewrite scale and the metric")
+    if not line.endswith("where customers pay."):
+        raise ValueError("entry must end on the payment punchline")
 
 
 def main() -> None:
