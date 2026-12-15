@@ -22,6 +22,8 @@ def validate(line: str) -> None:
         raise ValueError("entry must not be padded")
     if not 1 <= len(line) <= 280:
         raise ValueError("entry must be 1 to 280 characters")
+    if len(line.encode("utf-8")) > 280:
+        raise ValueError("entry must fit in 280 UTF-8 bytes")
     if not line.startswith("Day 3 of the five-minute checkout fix:"):
         raise ValueError("entry must open with the day 3 setup")
     if "19 PRs later" not in line or "62% faster" not in line:
