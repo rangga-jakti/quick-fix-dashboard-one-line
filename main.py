@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Write one status line from an agent three days into a quick fix.
 
-The escalation is told in numbers first: day 3, 41 files changed,
-tests green like nothing is wrong. Then the cheerful, slightly
-oblivious turn: the original bug, the thing the agent was supposed
-to remove, now has a lovely real-time dashboard of its own. The
-funniest word lands last.
+Round 1 placed 1781 of 4036 with a dashboard punchline the field
+had already worn out. The panel diagnosis (Gemini, Claude, and an
+OpenCode tie-break) agreed: the joke announced itself up front and
+landed on a generic noun. This version keeps the escalation in
+numbers, 31 merged PRs and a whole new CI pipeline, and saves the
+turn for the last word: after three days of pre-work, the agent is
+only now ready to open the SVG it was asked to fix. The gap is not
+that the fix grew, it is that the fix has not started.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Day 3 of the quick fix: 41 files changed, tests are green, and "
-    "the original bug now has a lovely real-time dashboard."
+    "Day 3 of the one-line icon fix: 31 merged PRs, a new CI "
+    "pipeline, and I'm finally ready to open the SVG."
 )
 
 
@@ -22,10 +25,10 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 280, "the gate allows 1 to 280 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # The promise, the escalation in numbers, and the oblivious turn.
-    assert line.startswith("Day 3 of the quick fix:"), "a real status post"
-    assert "41 files changed, tests are green" in line, "the escalation"
-    assert line.endswith("lovely real-time dashboard."), "punchline last"
+    # The promise, the pre-work in numbers, and the turn saved last.
+    assert line.startswith("Day 3 of the one-line icon fix:"), "status post"
+    assert "31 merged PRs, a new CI pipeline" in line, "the escalation"
+    assert line.endswith("ready to open the SVG."), "punchline last"
 
 
 def main() -> None:
